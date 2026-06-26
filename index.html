@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy – Course catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2342; --tile1:#143264; --tile2:#0b2444; --btn:#16386e; --btnh:#1d4685;
+    --ink:#1a2230; --muted:#6b7280; --line:#e6e8ec; --bg:#ffffff;
+    --chip:#0a2342; --rate:#e8a317;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Mulish",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  .head h1,.title{font-weight:800}
+  .brand{font-weight:800}
+  a{color:inherit;text-decoration:none}
+
+  .nav{background:var(--navy);color:#fff;padding:14px 0}
+  .nav .in{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand .mark{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#2e6fd6,#7bb0ff);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+  .nav nav{display:flex;gap:26px;font-size:14px;color:rgba(255,255,255,.85)}
+  .nav nav a:hover{color:#fff}
+
+  .wrap{max-width:1140px;margin:0 auto;padding:30px 24px 56px}
+  .head{text-align:center}
+  .pagetitle{font-size:34px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;
+    color:var(--navy);margin:6px 0 24px;line-height:1.1}
+
+  .controls{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .sortnav{display:flex;align-items:center;gap:22px}
+  .sortnav a{font-size:15px;color:var(--muted);cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
+  .sortnav a:hover{color:var(--navy)}
+  .sortnav a.active{color:var(--navy);font-weight:700;border-bottom-color:var(--navy)}
+  .divider{width:1px;height:20px;background:var(--line)}
+  .filternav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+
+  .searchbar{position:relative;margin:0 auto 16px;max-width:1140px}
+  .searchbar input{width:100%;font:inherit;font-size:15px;padding:14px 48px 14px 18px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .searchbar input:focus{outline:none;border-color:#9db4dd;box-shadow:0 0 0 3px rgba(46,111,214,.12)}
+  .searchbar .ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--navy);font-size:18px}
+
+  .count{font-size:14px;color:var(--muted);text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 24px}
+  .empty{padding:40px 0;color:var(--muted);font-size:14px}
+  .card{display:flex;flex-direction:column}
+  .tile{position:relative;border-radius:10px;overflow:hidden;
+    background:linear-gradient(150deg,var(--tile1),var(--tile2));
+    color:#fff;padding:18px 18px 14px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile-top{display:flex;gap:12px;justify-content:space-between}
+  .title{font-size:17px;font-weight:700;margin:0;line-height:1.25;max-width:62%}
+  .who{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .avatar{width:52px;height:52px;border-radius:8px;background:#cdd8ec;color:#15315e;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .who .nm{font-size:12px;font-weight:600;line-height:1.2}
+  .who .ro{font-size:10.5px;color:rgba(255,255,255,.72);line-height:1.2;max-width:110px}
+  .tpills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tpill{display:inline-flex;align-items:center;gap:5px;font-size:11px;
+    border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;color:#fff}
+  .tpill.nw{background:#6d4ed6;border-color:#6d4ed6}
+  .desc{font-size:13.5px;color:#444b57;margin:14px 2px 10px;flex:1}
+  .cmeta{font-size:12.5px;color:var(--muted);margin:0 2px 14px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .stars{color:var(--rate);font-weight:600}
+  .dotsep{color:#c7ccd4}
+  .watch{display:block;width:100%;background:var(--btn);color:#fff;border:none;
+    padding:12px;border-radius:7px;font-size:13px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;cursor:pointer;transition:background .15s}
+  .watch:hover{background:var(--btnh)}
+
+  .foot{background:var(--navy);color:#fff;margin-top:30px;padding:34px 0 26px}
+  .foot .in{max-width:1140px;margin:0 auto;padding:0 24px}
+  .foot .row1{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot .links{display:flex;gap:30px;font-size:14px;color:rgba(255,255,255,.85);flex-wrap:wrap}
+  .foot .social{display:flex;gap:10px}
+  .foot .social i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal}
+  .foot hr{border:none;border-top:1px solid rgba(255,255,255,.2);margin:22px 0 14px}
+  .foot .row2{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);flex-wrap:wrap;gap:8px}
+
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}.nav nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="in">
+  <div class="brand"><span class="mark">▲</span> Academy</div>
+  <nav><a>Courses</a><a>Trending</a><a>Experts</a><a>FAQ</a></nav>
+</div></div>
+
+<div class="wrap">
+  <div class="head">
+    <h1 class="pagetitle">All courses &amp; certifications</h1>
+  </div>
+
+  <div class="controls">
+    <div class="sortnav" id="sortnav">
+      <a data-sort="best" class="active">All courses</a>
+      <a data-sort="rating">Top rated</a>
+      <a data-sort="popular">Popular</a>
+      <a data-sort="new">Newest</a>
+    </div>
+    <span class="divider"></span>
+    <div class="filternav">
+      <select id="cat">
+        <option value="all" selected>All categories</option>
+        <option value="Data & analytics">Data &amp; analytics</option>
+        <option value="Design">Design</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Engineering">Engineering</option>
+      </select>
+      <select id="level">
+        <option value="all" selected>All levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <select id="dur">
+        <option value="any" selected>Any length</option>
+        <option value="short">Up to 6 hours</option>
+        <option value="long">6+ hours</option>
+      </select>
+      <select id="minr">
+        <option value="0" selected>Any rating</option>
+        <option value="4.0">4.0 &amp; up</option>
+        <option value="4.5">4.5 &amp; up</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="searchbar">
+    <input type="search" id="search" placeholder="Search for courses" autocomplete="off">
+    <span class="ic">⌕</span>
+  </div>
+
+  <div class="count" id="count"></div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="foot"><div class="in">
+  <div class="row1">
+    <div class="brand"><span class="mark">▲</span> Academy</div>
+    <div class="links"><a>About</a><a>Courses</a><a>Trending</a><a>Experts</a><a>FAQ</a></div>
+    <div class="social"><i>◐</i><i>in</i><i>✉</i></div>
+  </div>
+  <hr>
+  <div class="row2"><span>© Copyright 2026. All rights reserved.</span><span>Privacy Policy&nbsp;&nbsp;&nbsp;Terms &amp; Conditions</span></div>
+</div></div>
+
+<script>
+const COURSES = [
+  {cat:"Data & analytics", t:"Intro to Power BI", i:"L. Romano", ro:"Analytics Lead", r:4.9, n:45, s:83, comp:0.72, lvl:"Intermediate", d:6, date:202606, rel:0.78,
+   desc:"Practical, no-fluff training in power bi for people who want results fast."},
+  {cat:"Data & analytics", t:"Intro to data modeling", i:"R. Almeida", ro:"ML Practitioner", r:5, n:6, s:170, comp:0.59, lvl:"Intermediate", d:19, date:202604, rel:0.87, isNew:true,
+   desc:"Practical, no-fluff training in data modeling for people who want results fast."},
+  {cat:"Data & analytics", t:"Intro to Spark", i:"V. Bianchi", ro:"Data Engineer", r:4.9, n:15, s:598, comp:0.6, lvl:"Intermediate", d:14, date:202605, rel:0.82, isNew:true,
+   desc:"Go from the basics of spark to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Tableau bootcamp", i:"J. Dubois", ro:"Data Scientist", r:5, n:69, s:482, comp:0.57, lvl:"Intermediate", d:19, date:202604, rel:0.98,
+   desc:"Practical, no-fluff training in tableau for people who want results fast."},
+  {cat:"Data & analytics", t:"Practical pandas", i:"O. Novak", ro:"Quant Researcher", r:4.5, n:7671, s:59001, comp:0.44, lvl:"Advanced", d:21, date:202565, rel:0.76,
+   desc:"Build real, job-ready skill in pandas through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Hands-on experiment design", i:"K. Bianchi", ro:"ML Practitioner", r:4.4, n:10157, s:67939, comp:0.49, lvl:"Intermediate", d:14, date:202531, rel:0.79,
+   desc:"Go from the basics of experiment design to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Hands-on data cleaning", i:"N. Almeida", ro:"Data Analyst", r:4.4, n:5915, s:84311, comp:0.45, lvl:"Beginner", d:12, date:202593, rel:0.91,
+   desc:"Practical, no-fluff training in data cleaning for people who want results fast."},
+  {cat:"Data & analytics", t:"ETL pipelines masterclass", i:"M. Ferrari", ro:"ML Practitioner", r:4.5, n:12107, s:75797, comp:0.53, lvl:"Intermediate", d:8, date:202549, rel:0.96,
+   desc:"Build real, job-ready skill in etl pipelines through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Excel analytics masterclass", i:"S. Bauer", ro:"Quant Researcher", r:4.6, n:8957, s:78902, comp:0.51, lvl:"Beginner", d:8, date:202531, rel:0.75,
+   desc:"Build real, job-ready skill in excel analytics through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Intro to predictive analytics", i:"E. Wagner", ro:"Data Scientist", r:4.4, n:12136, s:61539, comp:0.48, lvl:"Intermediate", d:14, date:202516, rel:0.8,
+   desc:"Build real, job-ready skill in predictive analytics through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Dashboards in practice", i:"D. Tan", ro:"Data Analyst", r:4.5, n:3637, s:29339, comp:0.46, lvl:"Beginner", d:14, date:202406, rel:0.86,
+   desc:"Go from the basics of dashboards to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"BigQuery bootcamp", i:"M. Iyer", ro:"ML Practitioner", r:4.5, n:2981, s:27299, comp:0.55, lvl:"Intermediate", d:12, date:202404, rel:0.94,
+   desc:"Practical, no-fluff training in bigquery for people who want results fast."},
+  {cat:"Data & analytics", t:"Practical dashboards", i:"C. Park", ro:"Data Analyst", r:4.4, n:4025, s:14649, comp:0.39, lvl:"Intermediate", d:7, date:202402, rel:0.77,
+   desc:"A clear, structured path to dashboards, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Data visualization deep dive", i:"O. Moreno", ro:"Quant Researcher", r:4.4, n:2060, s:6838, comp:0.51, lvl:"Intermediate", d:17, date:202404, rel:0.94,
+   desc:"Learn data visualization by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Predictive analytics deep dive", i:"E. Soto", ro:"Data Engineer", r:4.4, n:4837, s:17530, comp:0.51, lvl:"Intermediate", d:14, date:202411, rel:0.71,
+   desc:"Build real, job-ready skill in predictive analytics through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Excel analytics fundamentals", i:"K. Ferrari", ro:"Data Scientist", r:4.6, n:4508, s:43078, comp:0.41, lvl:"Beginner", d:17, date:202586, rel:0.89,
+   desc:"Go from the basics of excel analytics to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Practical data visualization", i:"B. Haddad", ro:"Data Engineer", r:4.6, n:3640, s:14013, comp:0.34, lvl:"Intermediate", d:9, date:202573, rel:0.84,
+   desc:"Learn data visualization by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Intro to Snowflake", i:"B. Soto", ro:"Analytics Lead", r:4.7, n:6065, s:11633, comp:0.32, lvl:"Beginner", d:21, date:202569, rel:0.7,
+   desc:"Go from the basics of snowflake to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"BigQuery essentials", i:"R. Nguyen", ro:"Data Engineer", r:4.6, n:1982, s:31138, comp:0.34, lvl:"Intermediate", d:12, date:202537, rel:0.86,
+   desc:"Build real, job-ready skill in bigquery through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Looker essentials", i:"R. Adeyemi", ro:"ML Practitioner", r:4.7, n:6352, s:27125, comp:0.38, lvl:"Beginner", d:11, date:202567, rel:0.91,
+   desc:"Practical, no-fluff training in looker for people who want results fast."},
+  {cat:"Data & analytics", t:"Hands-on machine learning", i:"L. Khan", ro:"BI Developer", r:4.4, n:1387, s:14936, comp:0.56, lvl:"Beginner", d:20, date:202540, rel:0.87,
+   desc:"Go from the basics of machine learning to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Advanced Excel analytics", i:"F. Park", ro:"BI Developer", r:4.8, n:3871, s:3389, comp:0.43, lvl:"Advanced", d:22, date:202508, rel:0.78,
+   desc:"Learn excel analytics by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Statistics masterclass", i:"B. Haas", ro:"ML Practitioner", r:4.4, n:724, s:31393, comp:0.52, lvl:"Intermediate", d:4, date:202573, rel:0.76,
+   desc:"Practical, no-fluff training in statistics for people who want results fast."},
+  {cat:"Data & analytics", t:"KPI design essentials", i:"Y. Fischer", ro:"Quant Researcher", r:4.4, n:1554, s:24881, comp:0.66, lvl:"Beginner", d:8, date:202534, rel:0.86,
+   desc:"Build real, job-ready skill in kpi design through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"ETL pipelines essentials", i:"R. Wagner", ro:"Data Scientist", r:4.9, n:4123, s:23023, comp:0.64, lvl:"Intermediate", d:11, date:202513, rel:0.87,
+   desc:"Build real, job-ready skill in etl pipelines through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Machine learning masterclass", i:"H. Olsen", ro:"ML Practitioner", r:4.6, n:2865, s:34317, comp:0.62, lvl:"Advanced", d:11, date:202512, rel:0.73,
+   desc:"Learn machine learning by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Hands-on Spark", i:"J. Okafor", ro:"Data Scientist", r:4.7, n:4161, s:10156, comp:0.51, lvl:"Intermediate", d:12, date:202542, rel:0.82,
+   desc:"A clear, structured path to spark, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Python for data in practice", i:"K. Brandt", ro:"ML Practitioner", r:4.6, n:914, s:21604, comp:0.64, lvl:"Intermediate", d:8, date:202563, rel:0.91,
+   desc:"Practical, no-fluff training in python for data for people who want results fast."},
+  {cat:"Data & analytics", t:"Statistics essentials", i:"D. Almeida", ro:"Analytics Lead", r:4.4, n:2964, s:35198, comp:0.51, lvl:"Beginner", d:7, date:202579, rel:0.81,
+   desc:"Practical, no-fluff training in statistics for people who want results fast."},
+  {cat:"Data & analytics", t:"Pandas", i:"O. Vance", ro:"BI Developer", r:4.6, n:3516, s:31974, comp:0.47, lvl:"Beginner", d:11, date:202509, rel:0.92,
+   desc:"Practical, no-fluff training in pandas for people who want results fast."},
+  {cat:"Data & analytics", t:"Power BI from scratch", i:"J. Walsh", ro:"Data Scientist", r:4.8, n:445, s:29207, comp:0.58, lvl:"Intermediate", d:3, date:202589, rel:0.95,
+   desc:"A clear, structured path to power bi, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"SQL in practice", i:"I. Meyer", ro:"Data Scientist", r:4.3, n:4849, s:22852, comp:0.51, lvl:"Advanced", d:7, date:202584, rel:0.8,
+   desc:"A clear, structured path to sql, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Predictive analytics fundamentals", i:"A. Black", ro:"Data Analyst", r:4.7, n:5415, s:3850, comp:0.57, lvl:"Beginner", d:15, date:202585, rel:0.91,
+   desc:"Practical, no-fluff training in predictive analytics for people who want results fast."},
+  {cat:"Data & analytics", t:"Hands-on data modeling", i:"C. Greene", ro:"Data Analyst", r:4.4, n:1037, s:39797, comp:0.42, lvl:"Beginner", d:12, date:202509, rel:0.73,
+   desc:"Go from the basics of data modeling to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"SQL deep dive", i:"N. Singh", ro:"Quant Researcher", r:4.4, n:3554, s:11690, comp:0.55, lvl:"Beginner", d:15, date:202548, rel:0.76,
+   desc:"Go from the basics of sql to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Practical Snowflake", i:"J. Brandt", ro:"Data Engineer", r:4.5, n:3695, s:19391, comp:0.64, lvl:"Intermediate", d:15, date:202566, rel:0.87,
+   desc:"Build real, job-ready skill in snowflake through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Data cleaning masterclass", i:"P. Kowalski", ro:"BI Developer", r:4.5, n:436, s:37015, comp:0.62, lvl:"Intermediate", d:18, date:202513, rel:0.86,
+   desc:"A clear, structured path to data cleaning, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Regression analysis from scratch", i:"S. Petrova", ro:"Data Engineer", r:4.9, n:4883, s:5055, comp:0.48, lvl:"Advanced", d:4, date:202592, rel:0.94,
+   desc:"Go from the basics of regression analysis to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Pandas fundamentals", i:"B. Almeida", ro:"Quant Researcher", r:4.3, n:4707, s:23417, comp:0.62, lvl:"Advanced", d:9, date:202512, rel:0.84,
+   desc:"Go from the basics of pandas to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Hands-on feature engineering", i:"G. Ferrari", ro:"Data Scientist", r:4.8, n:2433, s:21295, comp:0.53, lvl:"Beginner", d:19, date:202527, rel:0.86,
+   desc:"Go from the basics of feature engineering to techniques you can apply at work right away."},
+  {cat:"Data & analytics", t:"Hands-on SQL", i:"B. Ferrari", ro:"Data Scientist", r:4.8, n:657, s:20671, comp:0.63, lvl:"Beginner", d:14, date:202572, rel:0.72,
+   desc:"A clear, structured path to sql, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Advanced Snowflake", i:"N. Ahmadi", ro:"Analytics Lead", r:4.6, n:2964, s:14783, comp:0.58, lvl:"Beginner", d:6, date:202565, rel:0.89,
+   desc:"Learn snowflake by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Advanced KPI design", i:"K. Walsh", ro:"ML Practitioner", r:4.9, n:4841, s:33625, comp:0.66, lvl:"Intermediate", d:18, date:202586, rel:0.8,
+   desc:"Practical, no-fluff training in kpi design for people who want results fast."},
+  {cat:"Data & analytics", t:"Hands-on predictive analytics", i:"K. Moreno", ro:"Data Engineer", r:4.9, n:949, s:5451, comp:0.43, lvl:"Advanced", d:9, date:202553, rel:0.74,
+   desc:"A clear, structured path to predictive analytics, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Excel analytics bootcamp", i:"L. Moreno", ro:"ML Practitioner", r:4.8, n:158, s:39435, comp:0.46, lvl:"Advanced", d:15, date:202592, rel:0.9,
+   desc:"Build real, job-ready skill in excel analytics through hands-on, practical lessons."},
+  {cat:"Data & analytics", t:"Data storytelling masterclass", i:"H. Moreno", ro:"ML Practitioner", r:4.6, n:3688, s:16739, comp:0.6, lvl:"Advanced", d:19, date:202577, rel:0.91,
+   desc:"Practical, no-fluff training in data storytelling for people who want results fast."},
+  {cat:"Data & analytics", t:"Regression analysis deep dive", i:"D. Walsh", ro:"ML Practitioner", r:4.4, n:1702, s:22458, comp:0.64, lvl:"Beginner", d:13, date:202509, rel:0.96,
+   desc:"Learn regression analysis by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"ETL pipelines fundamentals", i:"M. Petrov", ro:"Data Scientist", r:4.6, n:5822, s:4047, comp:0.47, lvl:"Intermediate", d:18, date:202549, rel:0.73,
+   desc:"Learn etl pipelines by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Statistics deep dive", i:"A. Becker", ro:"Data Engineer", r:4.7, n:1020, s:4755, comp:0.45, lvl:"Beginner", d:4, date:202536, rel:0.89,
+   desc:"Learn statistics by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Data cleaning fundamentals", i:"G. Klein", ro:"Analytics Lead", r:4.7, n:4242, s:38711, comp:0.49, lvl:"Advanced", d:14, date:202518, rel:0.98,
+   desc:"Learn data cleaning by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Data & analytics", t:"Spark masterclass", i:"K. Fischer", ro:"Data Scientist", r:4.5, n:4188, s:15031, comp:0.56, lvl:"Beginner", d:15, date:202566, rel:0.95,
+   desc:"A clear, structured path to spark, from core concepts to confident application."},
+  {cat:"Data & analytics", t:"Experiment design from scratch", i:"G. Almeida", ro:"Data Scientist", r:4.6, n:4237, s:34362, comp:0.55, lvl:"Intermediate", d:12, date:202514, rel:0.71,
+   desc:"A clear, structured path to experiment design, from core concepts to confident application."},
+  {cat:"Design", t:"Sketch from scratch", i:"N. Black", ro:"UX Designer", r:5, n:15, s:662, comp:0.65, lvl:"Advanced", d:8, date:202606, rel:0.91, isNew:true,
+   desc:"Build real, job-ready skill in sketch through hands-on, practical lessons."},
+  {cat:"Design", t:"Wireframing", i:"P. Greene", ro:"Brand Designer", r:4.9, n:52, s:223, comp:0.51, lvl:"Intermediate", d:6, date:202604, rel:0.82,
+   desc:"Learn wireframing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Wireframing fundamentals", i:"J. Vance", ro:"Brand Designer", r:4.9, n:64, s:561, comp:0.64, lvl:"Intermediate", d:4, date:202606, rel:0.98,
+   desc:"Go from the basics of wireframing to techniques you can apply at work right away."},
+  {cat:"Design", t:"Sketch bootcamp", i:"F. Bauer", ro:"Motion Designer", r:4.8, n:49, s:57, comp:0.64, lvl:"Beginner", d:13, date:202604, rel:0.93,
+   desc:"Go from the basics of sketch to techniques you can apply at work right away."},
+  {cat:"Design", t:"Grids and spacing in practice", i:"V. Bianchi", ro:"Brand Designer", r:4.7, n:12257, s:44107, comp:0.47, lvl:"Intermediate", d:17, date:202568, rel:0.7,
+   desc:"Learn grids and spacing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Motion design essentials", i:"V. Singh", ro:"UX Researcher", r:4.6, n:9392, s:53700, comp:0.43, lvl:"Beginner", d:19, date:202512, rel:0.76,
+   desc:"Practical, no-fluff training in motion design for people who want results fast."},
+  {cat:"Design", t:"Webflow essentials", i:"N. Park", ro:"Motion Designer", r:4.5, n:4401, s:68326, comp:0.51, lvl:"Beginner", d:10, date:202535, rel:0.73,
+   desc:"Practical, no-fluff training in webflow for people who want results fast."},
+  {cat:"Design", t:"Intro to Sketch", i:"D. Fields", ro:"UX Designer", r:4.4, n:11265, s:49713, comp:0.44, lvl:"Intermediate", d:21, date:202521, rel:0.73,
+   desc:"Learn sketch by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Accessibility", i:"R. Black", ro:"Design Lead", r:4.6, n:5027, s:42772, comp:0.46, lvl:"Beginner", d:18, date:202548, rel:0.79,
+   desc:"Go from the basics of accessibility to techniques you can apply at work right away."},
+  {cat:"Design", t:"Branding deep dive", i:"F. Costa", ro:"Brand Designer", r:4.6, n:4296, s:55107, comp:0.51, lvl:"Intermediate", d:19, date:202518, rel:0.8,
+   desc:"Practical, no-fluff training in branding for people who want results fast."},
+  {cat:"Design", t:"Product design masterclass", i:"F. Brandt", ro:"Motion Designer", r:4.3, n:903, s:9824, comp:0.51, lvl:"Beginner", d:19, date:202402, rel:0.81,
+   desc:"Build real, job-ready skill in product design through hands-on, practical lessons."},
+  {cat:"Design", t:"Dark mode design deep dive", i:"R. Bianchi", ro:"UX Researcher", r:4.4, n:2449, s:26353, comp:0.49, lvl:"Beginner", d:7, date:202404, rel:0.77,
+   desc:"Go from the basics of dark mode design to techniques you can apply at work right away."},
+  {cat:"Design", t:"Color theory from scratch", i:"E. Meyer", ro:"Design Lead", r:4.6, n:2502, s:7682, comp:0.53, lvl:"Advanced", d:20, date:202408, rel:0.86,
+   desc:"A clear, structured path to color theory, from core concepts to confident application."},
+  {cat:"Design", t:"Design systems bootcamp", i:"D. Cole", ro:"Brand Designer", r:4.3, n:2658, s:17287, comp:0.4, lvl:"Beginner", d:15, date:202409, rel:0.85,
+   desc:"Learn design systems by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Visual design from scratch", i:"J. Ahmadi", ro:"UX Researcher", r:4.6, n:4778, s:29297, comp:0.55, lvl:"Intermediate", d:10, date:202407, rel:0.92,
+   desc:"Practical, no-fluff training in visual design for people who want results fast."},
+  {cat:"Design", t:"Design systems essentials", i:"M. Petrova", ro:"UX Researcher", r:4.5, n:3303, s:44744, comp:0.4, lvl:"Intermediate", d:15, date:202576, rel:0.71,
+   desc:"Practical, no-fluff training in design systems for people who want results fast."},
+  {cat:"Design", t:"Practical prototyping", i:"A. Haas", ro:"Brand Designer", r:4.6, n:4763, s:30601, comp:0.3, lvl:"Intermediate", d:7, date:202543, rel:0.93,
+   desc:"A clear, structured path to prototyping, from core concepts to confident application."},
+  {cat:"Design", t:"Practical Webflow", i:"F. Mensah", ro:"UX Designer", r:4.7, n:3679, s:42801, comp:0.41, lvl:"Beginner", d:5, date:202556, rel:0.97,
+   desc:"Go from the basics of webflow to techniques you can apply at work right away."},
+  {cat:"Design", t:"Dark mode design from scratch", i:"H. Nguyen", ro:"UX Designer", r:4.7, n:3336, s:34125, comp:0.3, lvl:"Intermediate", d:4, date:202603, rel:0.96,
+   desc:"Learn dark mode design by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Webflow from scratch", i:"K. Iyer", ro:"Design Lead", r:4.8, n:6682, s:21984, comp:0.42, lvl:"Beginner", d:11, date:202571, rel:0.91,
+   desc:"A clear, structured path to webflow, from core concepts to confident application."},
+  {cat:"Design", t:"Intro to usability", i:"B. Haddad", ro:"Design Lead", r:4.9, n:3659, s:21570, comp:0.5, lvl:"Beginner", d:5, date:202550, rel:0.95,
+   desc:"Practical, no-fluff training in usability for people who want results fast."},
+  {cat:"Design", t:"Design systems in practice", i:"T. Schmidt", ro:"Motion Designer", r:4.7, n:2075, s:5728, comp:0.43, lvl:"Intermediate", d:11, date:202533, rel:0.96,
+   desc:"Go from the basics of design systems to techniques you can apply at work right away."},
+  {cat:"Design", t:"Design thinking from scratch", i:"B. Okafor", ro:"UX Researcher", r:4.5, n:1905, s:6075, comp:0.63, lvl:"Advanced", d:21, date:202571, rel:0.79,
+   desc:"A clear, structured path to design thinking, from core concepts to confident application."},
+  {cat:"Design", t:"Sketch", i:"F. Romano", ro:"Visual Designer", r:4.6, n:4480, s:25203, comp:0.52, lvl:"Intermediate", d:9, date:202513, rel:0.83,
+   desc:"Go from the basics of sketch to techniques you can apply at work right away."},
+  {cat:"Design", t:"Hands-on visual design", i:"N. Moreno", ro:"Motion Designer", r:4.4, n:1314, s:4822, comp:0.49, lvl:"Advanced", d:15, date:202509, rel:0.74,
+   desc:"Practical, no-fluff training in visual design for people who want results fast."},
+  {cat:"Design", t:"UX research", i:"R. Mensah", ro:"UX Researcher", r:4.5, n:4035, s:23820, comp:0.56, lvl:"Intermediate", d:12, date:202529, rel:0.98,
+   desc:"Learn ux research by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Intro to mobile UI", i:"F. Marsh", ro:"Motion Designer", r:4.9, n:3448, s:3708, comp:0.44, lvl:"Advanced", d:18, date:202539, rel:0.87,
+   desc:"Practical, no-fluff training in mobile ui for people who want results fast."},
+  {cat:"Design", t:"Wireframing deep dive", i:"G. Tan", ro:"Motion Designer", r:4.6, n:582, s:19038, comp:0.45, lvl:"Beginner", d:15, date:202581, rel:0.94,
+   desc:"Practical, no-fluff training in wireframing for people who want results fast."},
+  {cat:"Design", t:"Hands-on wireframing", i:"S. Lindqvist", ro:"Visual Designer", r:4.3, n:2221, s:14586, comp:0.64, lvl:"Beginner", d:14, date:202589, rel:0.81,
+   desc:"Learn wireframing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Motion design fundamentals", i:"A. Ortega", ro:"Product Designer", r:4.4, n:234, s:15474, comp:0.57, lvl:"Intermediate", d:12, date:202576, rel:0.77,
+   desc:"Build real, job-ready skill in motion design through hands-on, practical lessons."},
+  {cat:"Design", t:"Mobile UI deep dive", i:"G. Tan", ro:"Motion Designer", r:4.5, n:3041, s:31913, comp:0.59, lvl:"Advanced", d:16, date:202509, rel:0.88,
+   desc:"Build real, job-ready skill in mobile ui through hands-on, practical lessons."},
+  {cat:"Design", t:"Intro to UI design", i:"J. Klein", ro:"Motion Designer", r:4.9, n:4959, s:12876, comp:0.59, lvl:"Intermediate", d:20, date:202506, rel:0.96,
+   desc:"Go from the basics of ui design to techniques you can apply at work right away."},
+  {cat:"Design", t:"Visual design masterclass", i:"T. Ortega", ro:"Brand Designer", r:4.6, n:1612, s:18715, comp:0.64, lvl:"Advanced", d:10, date:202548, rel:0.97,
+   desc:"Learn visual design by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Branding masterclass", i:"V. Black", ro:"Product Designer", r:4.5, n:3189, s:3389, comp:0.48, lvl:"Beginner", d:15, date:202577, rel:0.83,
+   desc:"Practical, no-fluff training in branding for people who want results fast."},
+  {cat:"Design", t:"Product design fundamentals", i:"B. Soto", ro:"Brand Designer", r:4.6, n:5045, s:37439, comp:0.49, lvl:"Advanced", d:3, date:202576, rel:0.75,
+   desc:"A clear, structured path to product design, from core concepts to confident application."},
+  {cat:"Design", t:"Hands-on component libraries", i:"D. Petrov", ro:"Motion Designer", r:4.8, n:4563, s:7308, comp:0.66, lvl:"Beginner", d:4, date:202513, rel:0.88,
+   desc:"Go from the basics of component libraries to techniques you can apply at work right away."},
+  {cat:"Design", t:"Figma fundamentals", i:"S. Costa", ro:"Motion Designer", r:4.8, n:5395, s:30338, comp:0.64, lvl:"Advanced", d:15, date:202591, rel:0.71,
+   desc:"Learn figma by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Design thinking essentials", i:"G. Schmidt", ro:"Motion Designer", r:4.5, n:3774, s:24859, comp:0.6, lvl:"Intermediate", d:13, date:202540, rel:0.93,
+   desc:"Go from the basics of design thinking to techniques you can apply at work right away."},
+  {cat:"Design", t:"Advanced UI design", i:"V. Mehta", ro:"Product Designer", r:4.7, n:1254, s:4392, comp:0.49, lvl:"Advanced", d:6, date:202545, rel:0.87,
+   desc:"Go from the basics of ui design to techniques you can apply at work right away."},
+  {cat:"Design", t:"Intro to product design", i:"F. Klein", ro:"Product Designer", r:4.7, n:2831, s:26968, comp:0.65, lvl:"Intermediate", d:19, date:202604, rel:0.72,
+   desc:"A clear, structured path to product design, from core concepts to confident application."},
+  {cat:"Design", t:"Advanced accessibility", i:"S. Petrova", ro:"Design Lead", r:4.8, n:2966, s:11390, comp:0.56, lvl:"Beginner", d:9, date:202543, rel:0.94,
+   desc:"Learn accessibility by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Design systems masterclass", i:"N. Petrova", ro:"UX Researcher", r:4.8, n:3958, s:9534, comp:0.61, lvl:"Beginner", d:4, date:202516, rel:0.92,
+   desc:"Go from the basics of design systems to techniques you can apply at work right away."},
+  {cat:"Design", t:"Advanced branding", i:"S. Olsen", ro:"Product Designer", r:4.9, n:249, s:39947, comp:0.53, lvl:"Intermediate", d:7, date:202561, rel:0.74,
+   desc:"Build real, job-ready skill in branding through hands-on, practical lessons."},
+  {cat:"Design", t:"Dark mode design fundamentals", i:"I. Ferrari", ro:"UX Researcher", r:4.9, n:2259, s:35573, comp:0.64, lvl:"Beginner", d:14, date:202523, rel:0.76,
+   desc:"Practical, no-fluff training in dark mode design for people who want results fast."},
+  {cat:"Design", t:"Accessibility fundamentals", i:"G. Novak", ro:"Product Designer", r:4.8, n:3638, s:2760, comp:0.44, lvl:"Beginner", d:19, date:202562, rel:0.84,
+   desc:"Learn accessibility by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Icon design", i:"D. Bauer", ro:"UX Researcher", r:4.3, n:1505, s:4361, comp:0.6, lvl:"Beginner", d:20, date:202569, rel:0.71,
+   desc:"Go from the basics of icon design to techniques you can apply at work right away."},
+  {cat:"Design", t:"Sketch deep dive", i:"H. Sato", ro:"Brand Designer", r:4.7, n:3775, s:34349, comp:0.64, lvl:"Intermediate", d:6, date:202586, rel:0.86,
+   desc:"Go from the basics of sketch to techniques you can apply at work right away."},
+  {cat:"Design", t:"Logo design in practice", i:"L. Schmidt", ro:"Design Lead", r:4.7, n:4436, s:27409, comp:0.47, lvl:"Beginner", d:14, date:202548, rel:0.75,
+   desc:"Go from the basics of logo design to techniques you can apply at work right away."},
+  {cat:"Design", t:"Visual design bootcamp", i:"D. Soto", ro:"Visual Designer", r:4.9, n:2709, s:16347, comp:0.6, lvl:"Beginner", d:8, date:202519, rel:0.94,
+   desc:"Practical, no-fluff training in visual design for people who want results fast."},
+  {cat:"Design", t:"Prototyping", i:"V. Reed", ro:"Visual Designer", r:4.4, n:3110, s:16823, comp:0.44, lvl:"Beginner", d:3, date:202546, rel:0.94,
+   desc:"Learn prototyping by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Design", t:"Grids and spacing fundamentals", i:"D. Kowalski", ro:"Brand Designer", r:4.4, n:1705, s:34357, comp:0.48, lvl:"Advanced", d:4, date:202543, rel:0.75,
+   desc:"Practical, no-fluff training in grids and spacing for people who want results fast."},
+  {cat:"Design", t:"Icon design deep dive", i:"I. Kowalski", ro:"Design Lead", r:4.7, n:2137, s:35436, comp:0.62, lvl:"Beginner", d:6, date:202596, rel:0.8,
+   desc:"Learn icon design by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Demand generation bootcamp", i:"M. Adeyemi", ro:"Brand Strategist", r:4.9, n:8, s:248, comp:0.65, lvl:"Advanced", d:22, date:202606, rel:0.79, isNew:true,
+   desc:"Build real, job-ready skill in demand generation through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Webinars in practice", i:"K. Reed", ro:"Performance Marketer", r:4.9, n:47, s:339, comp:0.56, lvl:"Beginner", d:5, date:202606, rel:0.73,
+   desc:"Practical, no-fluff training in webinars for people who want results fast."},
+  {cat:"Marketing", t:"Webinars essentials", i:"B. Soto", ro:"Marketing Ops", r:4.8, n:26, s:561, comp:0.51, lvl:"Beginner", d:8, date:202606, rel:0.7,
+   desc:"Go from the basics of webinars to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Retention marketing deep dive", i:"C. Fischer", ro:"Marketing Ops", r:4.9, n:15, s:243, comp:0.59, lvl:"Advanced", d:7, date:202605, rel:0.88, isNew:true,
+   desc:"Go from the basics of retention marketing to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Paid social", i:"P. Tan", ro:"Lifecycle Marketer", r:4.4, n:5123, s:35299, comp:0.51, lvl:"Advanced", d:17, date:202586, rel:0.71,
+   desc:"Learn paid social by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Email marketing", i:"O. Klein", ro:"Lifecycle Marketer", r:4.5, n:5129, s:63203, comp:0.54, lvl:"Intermediate", d:16, date:202516, rel:0.79,
+   desc:"Build real, job-ready skill in email marketing through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Hands-on growth marketing", i:"J. Brandt", ro:"Growth Marketer", r:4.6, n:9553, s:43487, comp:0.56, lvl:"Advanced", d:20, date:202509, rel:0.94,
+   desc:"A clear, structured path to growth marketing, from core concepts to confident application."},
+  {cat:"Marketing", t:"Advanced paid social", i:"N. Bianchi", ro:"Lifecycle Marketer", r:4.7, n:9132, s:66969, comp:0.57, lvl:"Intermediate", d:15, date:202531, rel:0.7,
+   desc:"A clear, structured path to paid social, from core concepts to confident application."},
+  {cat:"Marketing", t:"Paid social essentials", i:"L. Singh", ro:"Growth Marketer", r:4.7, n:8966, s:54226, comp:0.45, lvl:"Intermediate", d:9, date:202601, rel:0.93,
+   desc:"Build real, job-ready skill in paid social through hands-on, practical lessons."},
+  {cat:"Marketing", t:"GA4 fundamentals", i:"L. Novak", ro:"Growth Marketer", r:4.7, n:7335, s:54538, comp:0.46, lvl:"Intermediate", d:12, date:202589, rel:0.84,
+   desc:"A clear, structured path to ga4, from core concepts to confident application."},
+  {cat:"Marketing", t:"Advanced ABM", i:"D. Soto", ro:"Growth Marketer", r:4.4, n:889, s:14985, comp:0.46, lvl:"Advanced", d:22, date:202408, rel:0.8,
+   desc:"Learn abm by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Google Ads from scratch", i:"V. Ahmadi", ro:"Performance Marketer", r:4.3, n:1406, s:12417, comp:0.45, lvl:"Advanced", d:6, date:202407, rel:0.73,
+   desc:"A clear, structured path to google ads, from core concepts to confident application."},
+  {cat:"Marketing", t:"Influencer marketing", i:"N. Singh", ro:"SEO Strategist", r:4.4, n:3078, s:22346, comp:0.48, lvl:"Intermediate", d:12, date:202410, rel:0.87,
+   desc:"Learn influencer marketing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Practical newsletters", i:"C. Novak", ro:"Marketing Ops", r:4.4, n:3124, s:29441, comp:0.41, lvl:"Advanced", d:8, date:202403, rel:0.78,
+   desc:"A clear, structured path to newsletters, from core concepts to confident application."},
+  {cat:"Marketing", t:"Hands-on brand storytelling", i:"V. Moreno", ro:"Lifecycle Marketer", r:4.4, n:4254, s:8764, comp:0.46, lvl:"Beginner", d:6, date:202402, rel:0.73,
+   desc:"A clear, structured path to brand storytelling, from core concepts to confident application."},
+  {cat:"Marketing", t:"Practical customer research", i:"F. Vance", ro:"SEO Strategist", r:4.7, n:3069, s:28301, comp:0.31, lvl:"Beginner", d:21, date:202553, rel:0.83,
+   desc:"Practical, no-fluff training in customer research for people who want results fast."},
+  {cat:"Marketing", t:"Positioning masterclass", i:"C. Wagner", ro:"Brand Strategist", r:4.6, n:1979, s:33100, comp:0.39, lvl:"Beginner", d:16, date:202536, rel:0.93,
+   desc:"Go from the basics of positioning to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Hands-on landing pages", i:"K. Klein", ro:"Growth Marketer", r:4.6, n:5872, s:31070, comp:0.35, lvl:"Beginner", d:17, date:202558, rel:0.97,
+   desc:"Learn landing pages by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Practical video marketing", i:"K. Suzuki", ro:"Performance Marketer", r:4.7, n:6981, s:14342, comp:0.34, lvl:"Advanced", d:19, date:202552, rel:0.77,
+   desc:"Go from the basics of video marketing to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Practical growth marketing", i:"O. Costa", ro:"Brand Strategist", r:4.6, n:4845, s:42281, comp:0.36, lvl:"Intermediate", d:19, date:202529, rel:0.9,
+   desc:"Practical, no-fluff training in growth marketing for people who want results fast."},
+  {cat:"Marketing", t:"Email marketing deep dive", i:"S. Haddad", ro:"Marketing Ops", r:4.6, n:3625, s:6866, comp:0.51, lvl:"Intermediate", d:17, date:202600, rel:0.7,
+   desc:"Learn email marketing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Conversion optimization deep dive", i:"H. Ortega", ro:"Content Director", r:4.3, n:5024, s:20555, comp:0.65, lvl:"Intermediate", d:11, date:202566, rel:0.94,
+   desc:"Learn conversion optimization by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"GA4 from scratch", i:"L. Schmidt", ro:"Marketing Ops", r:4.8, n:4556, s:7900, comp:0.58, lvl:"Advanced", d:17, date:202604, rel:0.79,
+   desc:"A clear, structured path to ga4, from core concepts to confident application."},
+  {cat:"Marketing", t:"Demand generation fundamentals", i:"Y. Bauer", ro:"Growth Marketer", r:4.4, n:2587, s:26402, comp:0.64, lvl:"Advanced", d:16, date:202572, rel:0.86,
+   desc:"Build real, job-ready skill in demand generation through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Advanced brand storytelling", i:"Y. Lopez", ro:"Content Director", r:4.9, n:748, s:19338, comp:0.62, lvl:"Advanced", d:19, date:202593, rel:0.89,
+   desc:"Practical, no-fluff training in brand storytelling for people who want results fast."},
+  {cat:"Marketing", t:"ABM essentials", i:"S. Ahmadi", ro:"Performance Marketer", r:4.9, n:3657, s:38564, comp:0.47, lvl:"Advanced", d:11, date:202524, rel:0.79,
+   desc:"Build real, job-ready skill in abm through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Intro to Google Ads", i:"S. Lopez", ro:"Marketing Ops", r:4.6, n:2945, s:33563, comp:0.6, lvl:"Beginner", d:20, date:202522, rel:0.91,
+   desc:"Go from the basics of google ads to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Retention marketing from scratch", i:"R. Olsen", ro:"Lifecycle Marketer", r:4.4, n:3711, s:12632, comp:0.51, lvl:"Beginner", d:22, date:202600, rel:0.87,
+   desc:"Build real, job-ready skill in retention marketing through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Intro to SEO", i:"F. Bianchi", ro:"Marketing Ops", r:4.7, n:896, s:22240, comp:0.61, lvl:"Advanced", d:11, date:202589, rel:0.81,
+   desc:"Build real, job-ready skill in seo through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Retention marketing bootcamp", i:"M. Fields", ro:"SEO Strategist", r:4.5, n:1183, s:27073, comp:0.44, lvl:"Intermediate", d:17, date:202508, rel:0.88,
+   desc:"Learn retention marketing by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Intro to brand storytelling", i:"V. Rossi", ro:"Lifecycle Marketer", r:4.6, n:5501, s:22870, comp:0.62, lvl:"Advanced", d:21, date:202528, rel:0.8,
+   desc:"Go from the basics of brand storytelling to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Positioning deep dive", i:"I. Soto", ro:"Lifecycle Marketer", r:4.4, n:336, s:27911, comp:0.5, lvl:"Beginner", d:12, date:202566, rel:0.83,
+   desc:"Build real, job-ready skill in positioning through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Video marketing in practice", i:"A. Romero", ro:"Content Director", r:4.5, n:5677, s:3670, comp:0.61, lvl:"Advanced", d:17, date:202578, rel:0.79,
+   desc:"A clear, structured path to video marketing, from core concepts to confident application."},
+  {cat:"Marketing", t:"Conversion optimization fundamentals", i:"A. Bauer", ro:"Performance Marketer", r:4.5, n:535, s:20806, comp:0.58, lvl:"Advanced", d:15, date:202586, rel:0.82,
+   desc:"Learn conversion optimization by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Funnel building essentials", i:"M. Haas", ro:"Growth Marketer", r:4.6, n:1192, s:39665, comp:0.54, lvl:"Beginner", d:14, date:202587, rel:0.72,
+   desc:"Go from the basics of funnel building to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Intro to attribution", i:"E. Rossi", ro:"Lifecycle Marketer", r:4.6, n:5283, s:22723, comp:0.47, lvl:"Beginner", d:10, date:202594, rel:0.79,
+   desc:"Practical, no-fluff training in attribution for people who want results fast."},
+  {cat:"Marketing", t:"Hands-on copywriting", i:"C. Marsh", ro:"Performance Marketer", r:4.8, n:5621, s:4688, comp:0.51, lvl:"Intermediate", d:16, date:202529, rel:0.85,
+   desc:"Practical, no-fluff training in copywriting for people who want results fast."},
+  {cat:"Marketing", t:"Hands-on attribution", i:"H. Ito", ro:"Content Director", r:4.5, n:1120, s:10826, comp:0.44, lvl:"Advanced", d:4, date:202525, rel:0.73,
+   desc:"Practical, no-fluff training in attribution for people who want results fast."},
+  {cat:"Marketing", t:"Hands-on paid social", i:"R. Klein", ro:"Performance Marketer", r:4.6, n:4003, s:39183, comp:0.49, lvl:"Beginner", d:10, date:202536, rel:0.89,
+   desc:"Build real, job-ready skill in paid social through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Hands-on GA4", i:"B. Singh", ro:"Marketing Ops", r:4.6, n:1460, s:22499, comp:0.66, lvl:"Intermediate", d:7, date:202554, rel:0.83,
+   desc:"Build real, job-ready skill in ga4 through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Messaging deep dive", i:"F. Dubois", ro:"Brand Strategist", r:4.6, n:1236, s:34057, comp:0.66, lvl:"Intermediate", d:6, date:202578, rel:0.9,
+   desc:"Go from the basics of messaging to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Social media essentials", i:"K. Rossi", ro:"SEO Strategist", r:4.5, n:5983, s:14668, comp:0.42, lvl:"Beginner", d:20, date:202561, rel:0.91,
+   desc:"Practical, no-fluff training in social media for people who want results fast."},
+  {cat:"Marketing", t:"Influencer marketing in practice", i:"S. Bauer", ro:"Content Director", r:4.4, n:1529, s:32182, comp:0.49, lvl:"Advanced", d:12, date:202581, rel:0.93,
+   desc:"Build real, job-ready skill in influencer marketing through hands-on, practical lessons."},
+  {cat:"Marketing", t:"Email marketing bootcamp", i:"L. Soto", ro:"Marketing Ops", r:4.7, n:3719, s:7520, comp:0.64, lvl:"Beginner", d:18, date:202586, rel:0.94,
+   desc:"Go from the basics of email marketing to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Brand storytelling from scratch", i:"L. Ferrari", ro:"Marketing Ops", r:4.9, n:4476, s:27923, comp:0.56, lvl:"Beginner", d:13, date:202545, rel:0.8,
+   desc:"Go from the basics of brand storytelling to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Attribution in practice", i:"C. Vance", ro:"Content Director", r:4.4, n:2505, s:37678, comp:0.53, lvl:"Intermediate", d:4, date:202517, rel:0.8,
+   desc:"A clear, structured path to attribution, from core concepts to confident application."},
+  {cat:"Marketing", t:"Intro to landing pages", i:"F. Petrova", ro:"Marketing Ops", r:4.7, n:3221, s:3255, comp:0.48, lvl:"Advanced", d:17, date:202532, rel:0.76,
+   desc:"Learn landing pages by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Practical paid social", i:"P. Petrov", ro:"Growth Marketer", r:4.5, n:168, s:23985, comp:0.66, lvl:"Beginner", d:6, date:202591, rel:0.83,
+   desc:"Go from the basics of paid social to techniques you can apply at work right away."},
+  {cat:"Marketing", t:"Webinars deep dive", i:"V. Bauer", ro:"Brand Strategist", r:4.6, n:257, s:8895, comp:0.61, lvl:"Beginner", d:5, date:202581, rel:0.74,
+   desc:"Practical, no-fluff training in webinars for people who want results fast."},
+  {cat:"Marketing", t:"Customer research essentials", i:"E. Romano", ro:"Marketing Ops", r:4.5, n:2404, s:19956, comp:0.45, lvl:"Intermediate", d:7, date:202527, rel:0.73,
+   desc:"Learn customer research by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"ABM masterclass", i:"G. Suzuki", ro:"Content Director", r:4.8, n:650, s:37702, comp:0.65, lvl:"Beginner", d:12, date:202603, rel:0.98,
+   desc:"Learn abm by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Marketing", t:"Content strategy masterclass", i:"N. Okafor", ro:"Lifecycle Marketer", r:4.8, n:1596, s:11212, comp:0.43, lvl:"Beginner", d:18, date:202542, rel:0.97,
+   desc:"Build real, job-ready skill in content strategy through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Advanced Git workflows", i:"L. Dubois", ro:"Backend Engineer", r:4.8, n:69, s:614, comp:0.63, lvl:"Beginner", d:7, date:202606, rel:0.74,
+   desc:"Build real, job-ready skill in git workflows through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Intro to Go", i:"R. Khan", ro:"Frontend Lead", r:4.9, n:24, s:361, comp:0.52, lvl:"Advanced", d:15, date:202606, rel:0.96,
+   desc:"Learn go by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Git workflows bootcamp", i:"T. Schmidt", ro:"DevOps Engineer", r:5, n:47, s:735, comp:0.63, lvl:"Intermediate", d:10, date:202606, rel:0.72,
+   desc:"Go from the basics of git workflows to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Intro to Python", i:"E. Schmidt", ro:"Frontend Lead", r:5, n:19, s:722, comp:0.54, lvl:"Beginner", d:13, date:202606, rel:0.89, isNew:true,
+   desc:"Go from the basics of python to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Rust deep dive", i:"G. Mensah", ro:"Backend Engineer", r:4.7, n:10622, s:66617, comp:0.46, lvl:"Intermediate", d:10, date:202543, rel:0.83,
+   desc:"Build real, job-ready skill in rust through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Intro to microservices", i:"B. Bianchi", ro:"DevOps Engineer", r:4.4, n:12374, s:55622, comp:0.43, lvl:"Intermediate", d:21, date:202590, rel:0.91,
+   desc:"Go from the basics of microservices to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Design patterns from scratch", i:"B. Reed", ro:"Principal Engineer", r:4.5, n:10853, s:68928, comp:0.57, lvl:"Beginner", d:13, date:202541, rel:0.97,
+   desc:"Go from the basics of design patterns to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Git workflows fundamentals", i:"M. Petrova", ro:"Staff Engineer", r:4.5, n:8787, s:65227, comp:0.45, lvl:"Beginner", d:22, date:202562, rel:0.81,
+   desc:"Practical, no-fluff training in git workflows for people who want results fast."},
+  {cat:"Engineering", t:"Intro to SQL performance", i:"K. Novak", ro:"Frontend Lead", r:4.4, n:10591, s:40173, comp:0.5, lvl:"Beginner", d:17, date:202603, rel:0.97,
+   desc:"Learn sql performance by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Practical React", i:"I. Ferrari", ro:"Staff Engineer", r:4.4, n:4970, s:57006, comp:0.46, lvl:"Beginner", d:17, date:202568, rel:0.86,
+   desc:"Learn react by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"CI/CD", i:"A. Mehta", ro:"Backend Engineer", r:4.4, n:3824, s:22100, comp:0.46, lvl:"Advanced", d:14, date:202405, rel:0.89,
+   desc:"A clear, structured path to ci/cd, from core concepts to confident application."},
+  {cat:"Engineering", t:"Design patterns in practice", i:"D. Costa", ro:"DevOps Engineer", r:4.5, n:1343, s:25795, comp:0.51, lvl:"Advanced", d:11, date:202402, rel:0.88,
+   desc:"Go from the basics of design patterns to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"System design deep dive", i:"S. Soto", ro:"Principal Engineer", r:4.7, n:1368, s:11403, comp:0.46, lvl:"Intermediate", d:20, date:202410, rel:0.88,
+   desc:"A clear, structured path to system design, from core concepts to confident application."},
+  {cat:"Engineering", t:"Kubernetes deep dive", i:"B. Becker", ro:"Database Engineer", r:4.6, n:3331, s:10854, comp:0.42, lvl:"Beginner", d:15, date:202408, rel:0.89,
+   desc:"Learn kubernetes by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Linux bootcamp", i:"T. Costa", ro:"DevOps Engineer", r:4.4, n:1162, s:20268, comp:0.4, lvl:"Advanced", d:18, date:202411, rel:0.77,
+   desc:"Practical, no-fluff training in linux for people who want results fast."},
+  {cat:"Engineering", t:"Web security deep dive", i:"K. Olsen", ro:"Frontend Lead", r:4.6, n:2270, s:23804, comp:0.34, lvl:"Beginner", d:16, date:202524, rel:0.95,
+   desc:"A clear, structured path to web security, from core concepts to confident application."},
+  {cat:"Engineering", t:"REST APIs fundamentals", i:"B. Greene", ro:"Database Engineer", r:4.7, n:4274, s:22947, comp:0.37, lvl:"Intermediate", d:4, date:202518, rel:0.88,
+   desc:"A clear, structured path to rest apis, from core concepts to confident application."},
+  {cat:"Engineering", t:"Python essentials", i:"S. Lindqvist", ro:"DevOps Engineer", r:4.6, n:3640, s:35881, comp:0.4, lvl:"Beginner", d:14, date:202524, rel:0.92,
+   desc:"Practical, no-fluff training in python for people who want results fast."},
+  {cat:"Engineering", t:"Practical SQL performance", i:"J. Petrova", ro:"QA Engineer", r:4.7, n:1592, s:41766, comp:0.31, lvl:"Beginner", d:18, date:202591, rel:0.84,
+   desc:"Learn sql performance by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Next.js in practice", i:"B. Black", ro:"QA Engineer", r:4.7, n:2449, s:41035, comp:0.31, lvl:"Intermediate", d:8, date:202539, rel:0.76,
+   desc:"Go from the basics of next.js to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Go fundamentals", i:"G. Nguyen", ro:"DevOps Engineer", r:4.7, n:1749, s:34071, comp:0.56, lvl:"Advanced", d:6, date:202591, rel:0.85,
+   desc:"Learn go by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Practical GraphQL", i:"J. Mehta", ro:"Principal Engineer", r:4.8, n:4442, s:2736, comp:0.54, lvl:"Advanced", d:17, date:202584, rel:0.93,
+   desc:"A clear, structured path to graphql, from core concepts to confident application."},
+  {cat:"Engineering", t:"Microservices", i:"B. Costa", ro:"Backend Engineer", r:4.4, n:249, s:35244, comp:0.48, lvl:"Intermediate", d:10, date:202602, rel:0.91,
+   desc:"Go from the basics of microservices to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Node.js APIs fundamentals", i:"T. Costa", ro:"Principal Engineer", r:4.8, n:5115, s:21818, comp:0.6, lvl:"Beginner", d:9, date:202570, rel:0.96,
+   desc:"Learn node.js apis by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Concurrency deep dive", i:"R. Ahmadi", ro:"Backend Engineer", r:4.7, n:3540, s:31049, comp:0.51, lvl:"Beginner", d:15, date:202520, rel:0.72,
+   desc:"A clear, structured path to concurrency, from core concepts to confident application."},
+  {cat:"Engineering", t:"Practical concurrency", i:"R. Petrova", ro:"Staff Engineer", r:4.6, n:1503, s:30059, comp:0.6, lvl:"Beginner", d:5, date:202550, rel:0.76,
+   desc:"Learn concurrency by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Observability in practice", i:"K. Nguyen", ro:"Staff Engineer", r:4.4, n:4765, s:5479, comp:0.5, lvl:"Beginner", d:7, date:202563, rel:0.79,
+   desc:"Build real, job-ready skill in observability through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Design patterns masterclass", i:"J. Park", ro:"Principal Engineer", r:4.3, n:2614, s:30283, comp:0.5, lvl:"Beginner", d:11, date:202569, rel:0.95,
+   desc:"Build real, job-ready skill in design patterns through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Python", i:"E. Romano", ro:"Principal Engineer", r:4.6, n:337, s:12335, comp:0.52, lvl:"Intermediate", d:11, date:202530, rel:0.88,
+   desc:"A clear, structured path to python, from core concepts to confident application."},
+  {cat:"Engineering", t:"Advanced Linux", i:"A. Iyer", ro:"QA Engineer", r:4.6, n:5788, s:32554, comp:0.51, lvl:"Advanced", d:14, date:202578, rel:0.81,
+   desc:"Practical, no-fluff training in linux for people who want results fast."},
+  {cat:"Engineering", t:"Design patterns fundamentals", i:"I. Mehta", ro:"Database Engineer", r:4.3, n:3879, s:21298, comp:0.43, lvl:"Beginner", d:18, date:202600, rel:0.7,
+   desc:"A clear, structured path to design patterns, from core concepts to confident application."},
+  {cat:"Engineering", t:"Hands-on concurrency", i:"F. Vance", ro:"QA Engineer", r:4.4, n:5273, s:6741, comp:0.58, lvl:"Beginner", d:7, date:202559, rel:0.8,
+   desc:"Build real, job-ready skill in concurrency through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Intro to Redis", i:"T. Petrov", ro:"Backend Engineer", r:4.5, n:4218, s:30071, comp:0.52, lvl:"Intermediate", d:9, date:202547, rel:0.93,
+   desc:"Go from the basics of redis to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"CI/CD deep dive", i:"L. Dubois", ro:"DevOps Engineer", r:4.8, n:5160, s:23257, comp:0.51, lvl:"Intermediate", d:20, date:202557, rel:0.81,
+   desc:"A clear, structured path to ci/cd, from core concepts to confident application."},
+  {cat:"Engineering", t:"Docker essentials", i:"S. Brandt", ro:"QA Engineer", r:4.5, n:1273, s:39358, comp:0.47, lvl:"Intermediate", d:14, date:202530, rel:0.97,
+   desc:"A clear, structured path to docker, from core concepts to confident application."},
+  {cat:"Engineering", t:"CI/CD essentials", i:"D. Meyer", ro:"Backend Engineer", r:4.5, n:2344, s:37938, comp:0.62, lvl:"Beginner", d:14, date:202573, rel:0.72,
+   desc:"Practical, no-fluff training in ci/cd for people who want results fast."},
+  {cat:"Engineering", t:"Databases bootcamp", i:"O. Petrova", ro:"DevOps Engineer", r:4.5, n:5117, s:30613, comp:0.48, lvl:"Beginner", d:9, date:202533, rel:0.94,
+   desc:"A clear, structured path to databases, from core concepts to confident application."},
+  {cat:"Engineering", t:"Advanced concurrency", i:"Y. Mensah", ro:"Backend Engineer", r:4.7, n:4637, s:31842, comp:0.53, lvl:"Intermediate", d:13, date:202517, rel:0.74,
+   desc:"Learn concurrency by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"Hands-on GraphQL", i:"H. Moreno", ro:"Principal Engineer", r:4.8, n:1220, s:21858, comp:0.49, lvl:"Intermediate", d:3, date:202592, rel:0.97,
+   desc:"A clear, structured path to graphql, from core concepts to confident application."},
+  {cat:"Engineering", t:"Hands-on design patterns", i:"G. Okafor", ro:"Database Engineer", r:4.6, n:4711, s:16430, comp:0.63, lvl:"Intermediate", d:12, date:202582, rel:0.8,
+   desc:"Learn design patterns by doing, with exercises drawn from real-world scenarios."},
+  {cat:"Engineering", t:"React fundamentals", i:"S. Ferrari", ro:"QA Engineer", r:4.6, n:3938, s:6013, comp:0.49, lvl:"Beginner", d:14, date:202565, rel:0.94,
+   desc:"Build real, job-ready skill in react through hands-on, practical lessons."},
+  {cat:"Engineering", t:"SQL performance from scratch", i:"Y. Ahmadi", ro:"Principal Engineer", r:4.4, n:4712, s:28069, comp:0.62, lvl:"Beginner", d:11, date:202517, rel:0.72,
+   desc:"Go from the basics of sql performance to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Cloud architecture masterclass", i:"Y. Rossi", ro:"Frontend Lead", r:4.4, n:3026, s:16858, comp:0.61, lvl:"Advanced", d:22, date:202575, rel:0.91,
+   desc:"Go from the basics of cloud architecture to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"REST APIs essentials", i:"T. Meyer", ro:"Backend Engineer", r:4.8, n:745, s:23527, comp:0.56, lvl:"Advanced", d:7, date:202516, rel:0.92,
+   desc:"Go from the basics of rest apis to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Next.js bootcamp", i:"M. Okafor", ro:"DevOps Engineer", r:4.8, n:5867, s:5125, comp:0.63, lvl:"Beginner", d:12, date:202527, rel:0.72,
+   desc:"Go from the basics of next.js to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Git workflows from scratch", i:"G. Lindqvist", ro:"Frontend Lead", r:4.4, n:2233, s:24357, comp:0.65, lvl:"Intermediate", d:6, date:202581, rel:0.82,
+   desc:"Practical, no-fluff training in git workflows for people who want results fast."},
+  {cat:"Engineering", t:"Redis deep dive", i:"S. Bauer", ro:"Frontend Lead", r:4.4, n:2797, s:10259, comp:0.55, lvl:"Advanced", d:3, date:202558, rel:0.78,
+   desc:"Practical, no-fluff training in redis for people who want results fast."},
+  {cat:"Engineering", t:"Hands-on Node.js APIs", i:"T. Okafor", ro:"DevOps Engineer", r:4.5, n:4505, s:3984, comp:0.48, lvl:"Beginner", d:7, date:202604, rel:0.87,
+   desc:"Build real, job-ready skill in node.js apis through hands-on, practical lessons."},
+  {cat:"Engineering", t:"Message queues fundamentals", i:"B. Romero", ro:"Staff Engineer", r:4.9, n:2761, s:32327, comp:0.62, lvl:"Advanced", d:15, date:202538, rel:0.95,
+   desc:"Go from the basics of message queues to techniques you can apply at work right away."},
+  {cat:"Engineering", t:"Observability essentials", i:"G. Klein", ro:"QA Engineer", r:4.3, n:159, s:23924, comp:0.6, lvl:"Advanced", d:3, date:202566, rel:0.83,
+   desc:"Build real, job-ready skill in observability through hands-on, practical lessons."},
+  {cat:"Engineering", t:"JavaScript masterclass", i:"A. Reed", ro:"Database Engineer", r:4.8, n:1635, s:31576, comp:0.5, lvl:"Advanced", d:22, date:202605, rel:0.81,
+   desc:"A clear, structured path to javascript, from core concepts to confident application."},
+  {cat:"Engineering", t:"Microservices bootcamp", i:"R. Moreno", ro:"DevOps Engineer", r:4.3, n:4857, s:5850, comp:0.62, lvl:"Intermediate", d:17, date:202540, rel:0.74,
+   desc:"Go from the basics of microservices to techniques you can apply at work right away."}
+];
+
+// Fixed Best Match model (not user-facing)
+const W = {q:0.35, c:0.30, r:0.20, p:0.15};
+const M = 80;
+const GLOBAL_C = COURSES.reduce((a,c)=>a+c.r,0)/COURSES.length;
+const bayes = c => (c.n/(c.n+M))*c.r + (M/(c.n+M))*GLOBAL_C;
+function pctRank(arr,val){const s=[...arr].sort((a,b)=>a-b);if(s.length<=1)return 1;let b=0;s.forEach(v=>{if(v<val)b++;});return Math.min(1,b/(s.length-1));}
+// Live relevance from query match: title hit > description hit > category hit
+function queryRelevance(c,terms){
+  const title=c.t.toLowerCase(), desc=c.desc.toLowerCase(), cat=c.cat.toLowerCase();
+  let score=0,max=0;
+  terms.forEach(t=>{max+=3; if(title.includes(t))score+=3; else if(desc.includes(t))score+=1.5; else if(cat.includes(t))score+=1;});
+  return Math.max(0.05,Math.min(1,max?score/max:0));
+}
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":""+n;
+const initials=name=>name.split(/\s+/).map(w=>w.replace(/[^A-Za-z]/g,"")[0]||"").join("").slice(0,2).toUpperCase();
+
+let currentSort = "best";
+
+function render(){
+  const minr=+$("minr").value, level=$("level").value, dur=$("dur").value, catVal=$("cat").value, sort=currentSort;
+  const q=$("search").value.trim().toLowerCase();
+  const qTerms=q?q.split(/\s+/).filter(Boolean):[];
+
+  // Search always spans every category; with no query the Category filter applies
+  let cand = qTerms.length
+    ? COURSES.filter(c=>{const hay=(c.t+" "+c.i+" "+c.desc+" "+c.lvl+" "+c.cat).toLowerCase();return qTerms.every(t=>hay.includes(t));})
+    : (catVal==="all" ? COURSES.slice() : COURSES.filter(c=>c.cat===catVal));
+  cand=cand.filter(c=>c.r>=minr && (level==="all"||c.lvl===level));
+  cand=cand.filter(c=>dur==="any"?true:dur==="short"?c.d<=6:c.d>6);
+
+  // Relevance is computed live from the query when searching, else the static category-fit value
+  cand.forEach(c=>{c._rel = qTerms.length ? queryRelevance(c,qTerms) : c.rel;});
+  const adj=cand.map(bayes),comps=cand.map(c=>c.comp),rels=cand.map(c=>c._rel),pops=cand.map(c=>c.s);
+  cand.forEach(c=>{c._score=W.q*pctRank(adj,bayes(c))+W.c*pctRank(comps,c.comp)+W.r*pctRank(rels,c._rel)+W.p*pctRank(pops,c.s);});
+
+  if(sort==="best")cand.sort((a,b)=>b._score-a._score);
+  if(sort==="rating")cand.sort((a,b)=>b.r-a.r);
+  if(sort==="popular")cand.sort((a,b)=>b.s-a.s);
+  if(sort==="new")cand.sort((a,b)=>b.date-a.date);
+
+  const scope = q ? `matching “${$("search").value.trim()}”` : (catVal==="all"?"across all categories":"in "+catVal);
+  $("count").textContent=`${cand.length} course${cand.length!==1?"s":""} ${scope}`;
+
+  if(!cand.length){$("grid").innerHTML='<div class="empty">No courses match your filters. Try widening the rating, level or search.</div>';return;}
+
+  $("grid").innerHTML=cand.map(c=>`
+    <div class="card">
+      <div class="tile">
+        <div class="tile-top">
+          <h4 class="title">${c.t}</h4>
+          <div class="who"><div class="avatar">${initials(c.i)}</div>
+            <div><div class="nm">${c.i}</div><div class="ro">${c.ro}</div></div></div>
+        </div>
+        <div class="tpills">
+          <span class="tpill">▷ Course</span>
+          <span class="tpill">◷ ${c.d}h</span>
+          ${c.isNew?'<span class="tpill nw">New</span>':''}
+        </div>
+      </div>
+      <p class="desc">${c.desc}</p>
+      <div class="cmeta">
+        <span class="stars">★ ${c.r.toFixed(1)}</span><span>(${fmt(c.n)})</span>
+        <span class="dotsep">·</span><span>${c.lvl}</span>
+        <span class="dotsep">·</span><span>${fmt(c.s)} learners</span>
+        <span class="dotsep">·</span><span>${c.cat}</span>
+      </div>
+      <button class="watch">View course</button>
+    </div>`).join("");
+}
+
+// sort navigation
+$("sortnav").addEventListener("click",e=>{
+  const a=e.target.closest("a"); if(!a) return;
+  document.querySelectorAll(".sortnav a").forEach(x=>x.classList.remove("active"));
+  a.classList.add("active");
+  currentSort=a.dataset.sort;
+  render();
+});
+
+document.querySelectorAll("select").forEach(el=>el.addEventListener("change",render));
+$("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
